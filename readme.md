@@ -1,70 +1,64 @@
-# Quickstart Guide: Programming STM32 Nucleo with Arduino IDE
+# STM32 Nucleo-G491RE Setup with Arduino IDE
 
-A lightning-fast, step-by-step guide to setting up and programming STM32 Nucleo boards using the Arduino IDE.
+This repository is a straightforward guide for setting up and programming an STM32 Nucleo board (specifically the Nucleo-G491RE, though the same steps apply to other Nucleo boards such as the F401) using the Arduino IDE instead of STM32CubeIDE.
 
-This guide provides the fastest way to get your STM32 Nucleo board (specifically the **Nucleo G491RE**, but applicable to others like the F401) up and running using the familiar Arduino IDE, bypassing the heavier STM32CubeIDE.
+## Contents
+
+- `readme.md` - This setup guide.
+- `images/` - Screenshots showing each Arduino IDE setting.
+- `test_programs/LD2_sos.ino` - Simple blink test on the onboard LED pin (`PA5`).
+- `test_programs/hello_stm32.ino` - Display test using `MD_Parola`, `MD_MAX72xx`, and `SPI` with four 8x8 MAX7219 matrices (`CLK=PA5`, `DATA=PA7`, `CS=PB6`).
 
 ## Prerequisites
 
-Before starting, ensure you have the following installed on your system:
-1. **Arduino IDE:** Download and install the latest version from the [official Arduino website](https://www.arduino.cc/en/software).
-2. **STM32CubeProgrammer:** Required for the STLink drivers and flashing tools. Download it from the [STMicroelectronics website](https://www.st.com/en/development-tools/stm32cubeprog.html).
+1. Install the Arduino IDE from https://www.arduino.cc/en/software.
+2. Install STM32CubeProgrammer from https://www.st.com/en/development-tools/stm32cubeprog.html to get the ST-Link drivers and flashing utilities.
 
----
+## Setup Steps
 
-## Step-by-Step Setup
-
-### Step 1: Add STM32 Board Support to Arduino IDE
-By default, the Arduino IDE doesn't know how to talk to STM32 boards. We need to provide it with the right board manager URL.
+### 1. Add the STM32 Board Manager URL
 
 1. Open the Arduino IDE.
-2. Navigate to **File** > **Preferences** (or **Arduino IDE** > **Settings** on macOS).
-3. Look for the field labeled **Additional Boards Manager URLs**.
-4. Paste the following URL into the text box:
-   `https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json`
-5. Click **OK**.
+2. Go to File > Preferences (or Arduino IDE > Settings on macOS).
+3. In Additional Boards Manager URLs, paste:
+
+```text
+https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+```
+
+4. Click OK.
 
 ![Additional Boards Manager URLs](images/additional_boards.png)
 
-### Step 2: Install the STM32 Board Package
-Now that the IDE knows where to look, we can install the STM32 core.
+### 2. Install the STM32 Board Package
 
-1. Navigate to **Tools** > **Board** > **Boards Manager...**
-2. In the search bar on the left, type `STM32`.
-3. Look for the package named **STM32 MCU based boards** by STMicroelectronics.
-4. Click **Install** and wait for the process to finish. *(Note: This might take a few minutes as it downloads the toolchains).*
+1. Go to Tools > Board > Boards Manager.
+2. Search for `STM32`.
+3. Install `STM32 MCU based boards` by STMicroelectronics. This can take a few minutes because it downloads the compiler toolchain.
 
 ![Boards Manager STM32](images/stm32_board_manager.png)
 
-### Step 3: Configure Your Specific Board
-With the package installed, you need to tell the IDE exactly which hardware you are using.
+### 3. Select the Board
 
-1. Go to **Tools** > **Board** > **STM32 MCU based boards**.
-2. Select your board series. For the Nucleo G491, select **Nucleo-64**. *(If you are using an F4 series like the F401, you would select the appropriate F4 series option here).*
+1. Go to Tools > Board > STM32 MCU based boards and select `Nucleo-64` (choose the matching series if you are using a different Nucleo board).
 
 ![Board Series Selection](images/board_series_select.png)
 
-3. Go back to **Tools** > **Board part number**.
-4. Select your specific board model: **Nucleo G491RE**.
+2. Go to Tools > Board part number and select `Nucleo G491RE`.
 
 ![Board Part Number](images/board_part_number.png)
 
-### Step 4: Set the Upload Method
-Finally, we need to configure how the code will be transferred from your computer to the board. 
+### 4. Choose the Upload Method
 
-1. Go to **Tools** > **Upload method**.
-2. Select **STM32CubeProgrammer (SWD)** or **OpenOCD**. *(OpenOCD via STLink is usually the most reliable for Nucleo boards).*
+1. Go to Tools > Upload method.
+2. Select `STM32CubeProgrammer (SWD)` or `OpenOCD`. OpenOCD over ST-Link is usually dependable on Nucleo boards.
 
 ![Upload Method Configuration](images/upload_method.png)
 
----
+## Uploading a First Sketch
 
-## Flashing Your First Sketch
+1. Plug the Nucleo board in over USB.
+2. Open either `File > Examples > 01.Basics > Blink` or `test_programs/LD2_sos.ino`.
+3. Click Upload.
 
-Your environment is now completely set up! 
-
-1. Connect your STM32 Nucleo to your computer using a USB cable.
-2. Open a basic sketch (like `File > Examples > 01.Basics > Blink`).
-3. Hit the **Upload** button. 
-
-If everything is configured correctly, the IDE will compile the code and flash it directly to your STM32 board.
+For `test_programs/hello_stm32.ino`, install the `MD_Parola` and `MD_MAX72xx` libraries in the Arduino IDE first.
